@@ -9,7 +9,9 @@ dirnamemonth="${dirname}/`date +'%Y%m'`"
 mkdir -p $dirnamemonth
 filename="${dirnamemonth}/hourly-ranking-`date +'%Y%m%d%H%M'`.xml"
 echo "Save to $filename"
-curl -s -o $filename -H "User-Agent: CrawlBot; hogehoge@gmail.com" https://itunes.apple.com/jp/rss/topsongs/limit=10/xml
+filenamesound="${dirname}/hourly-music_ranking-`date +'%Y%m%d%H%M'`.html"
+
+curl -s -o $filename -H "User-Agent: CrawlBot; hogehoge@gmailhogehoge.hoge" https://itunes.apple.com/jp/rss/topsongs/limit=10/xml
 ```
 
 - niconico-ranking.sh
@@ -17,11 +19,17 @@ curl -s -o $filename -H "User-Agent: CrawlBot; hogehoge@gmail.com" https://itune
 #!/bin/bash
 dirname="/home/vagrant/workspace/niconico-ranking-rss"
 mkdir -p $dirname
-filename="${dirname}/hourly-ranking-`date +'%Y%m%d%H%M'`.xml"
-echo "Save to $filename"
-curl -s -o $filename -H "User-Agent: CrawlBot; hogehoge@gmail.com" https://www.nicovideo.jp/ranking/genre/all?&term=hourly&rss=2.0&lang=ja-jp 
+dirnamemonth="${dirname}/`date +'%Y%m'`"
+mkdir -p $dirnamemonth
 
+filename="${dirnamemonth}/hourly-ranking-`date +'%Y%m%d%H%M'`.xml"
+echo "Save to $filename"
+filenamesound="${dirnamemonth}/hourly-music_ranking-`date +'%Y%m%d%H%M'`.html"
+
+curl -s -o $filename -H "User-Agent: CrawlBot; ahzinots.uuiyyska@gmail.com" https://www.nicovideo.jp/ranking/genre/all?&term=hourly&rss=2.0&lang=ja-jp 
 # rssはhttps://dwango.github.io/niconico/genre_ranking/ranking_rss/　を参考にした。
+curl -s -o $filenamesound -H "User-Agent: CrawlBot; ahzinots.uuiyyska@gmail.com" https://www.nicovideo.jp/ranking/genre/music_sound&term=hourly&rss=2.0&lang=ja-jp 
+
 ```
 
 - crontab -e でスケジュール登録
